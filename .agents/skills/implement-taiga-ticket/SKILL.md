@@ -25,7 +25,7 @@ Argument: Nummer einer **User Story** (`27` oder `#27`). Fehlt sie, frag danach 
 3. **Fortsetzen:** Story `In Arbeit` oder Branch vorhanden → dorthin wechseln, offene Tasks (`QA: …`, `Release: …`), Kommentare und `git diff --stat origin/main...HEAD` lesen, nur den Rest planen.
 4. Story `Fertig`, `Im Review` oder `Im Test` ohne offene Tasks → anhalten, Stand und nächsten Schritt melden.
 5. **Zuordnung:** Gehört die Story jemand anderem, nur nach ausdrücklichem Ja übernehmen.
-6. **Definition of Ready** (nicht bei `hotfix`): fehlende fachliche Punkte sind Fragen an `lukcy22`, eine fehlende Schätzung ergänzt du im Plan. Oberflächen-Stories brauchen einen Entwurf mit „Entwurf freigegeben“ oder „Kein Entwurf nötig“ von `lukcy22`.
+6. **Definition of Ready** (nicht bei `hotfix`): fehlende fachliche Punkte sind Fragen an `fynndow`, eine fehlende Schätzung ergänzt du im Plan. Oberflächen-Stories brauchen einen Entwurf mit „Entwurf freigegeben“ oder „Kein Entwurf nötig“ von `fynndow`.
 
 ## Phase 2: Plan
 
@@ -37,13 +37,13 @@ Lies den betroffenen Code gezielt (`grep -n`, dann Ausschnitte; `app.js` und `ap
 - **Schritte** (je höchstens ½ Tag, werden zu Tasks) und **betroffene Dateien**,
 - **Tests:** welche Unit-Tests (Datei `*.test.ts`) und E2E-Tests (`frontend/tests/`) neu entstehen oder sich ändern, je mit dem Fall, den sie absichern,
 - **Schnittstellen** für Test und Logik: Namen, Parameter und Rückgabetypen neuer Funktionen, Dateipfade, Texte und Selektoren, die die E2E-Tests ansprechen. Test- und Logik-Agent bauen beide darauf auf (Phase 4),
-- **Fachliche Fragen an `lukcy22`**: Gibt es welche, als Kommentar an die Story stellen (Format in `docs/workflow.md`) und anhalten.
+- **Fachliche Fragen an `fynndow`**: Gibt es welche, als Kommentar an die Story stellen (Format in `docs/workflow.md`) und anhalten.
 - **Architektur-Fragen an `fynndow`** mit Alternativen und Empfehlung, im Dialog,
 - **Technische Entscheidungen**, die du selbst triffst,
 - **Risiken** (localStorage, Supabase, Service Worker),
 - **Branch:** `<typ>/tg-<nr>-<kurztitel>`. Der Typ ist `fix` bei `bug`/`hotfix`, `chore` bei Infrastruktur oder Doku, sonst `feat`. Der Kurztitel ist englisch, kleingeschrieben, höchstens 5 Wörter.
 
-Zeig den Plan und mach **ohne Warten** weiter. Angehalten wird nur, solange fachliche Fragen offen sind (bzw. bis nach 2 Arbeitstagen „Entschieden“ kommt) oder Architektur-Fragen nicht entschieden sind.
+Zeig den Plan und mach **ohne Warten** weiter. Angehalten wird nur, solange fachliche Fragen offen sind oder Architektur-Fragen nicht entschieden sind.
 
 ## Phase 3: Vorbereiten
 
@@ -87,6 +87,6 @@ Kurz gesagt, Branch mit Head-Commit und CI-Link, Status in Taiga (Story, Tasks, 
 ## Grenzen
 
 - Kein PR, kein Merge, nie `Im Review` oder `Fertig` setzen.
-- Fachliche Fragen nie selbst entscheiden (→ `lukcy22`), Architektur-Fragen nie selbst entscheiden (→ `fynndow`), übrige technische Fragen selbst entscheiden und dokumentieren.
+- Fachliche und Architektur-Fragen nie selbst entscheiden (→ `fynndow`), übrige technische Fragen selbst entscheiden und dokumentieren.
 - Keine Änderungen an GitHub-, Taiga- oder Supabase-Einstellungen, keine Migrationen gegen das Live-Projekt, keine Secrets.
 - Weicht die Umsetzung vom Plan ab, die Abweichung mit Begründung im Kommentar „Umgesetzt“ festhalten. Anhalten nur, wenn dadurch eine fachliche oder Architektur-Frage entsteht.

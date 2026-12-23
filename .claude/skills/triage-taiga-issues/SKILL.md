@@ -25,7 +25,7 @@ Tabelle je Issue (Nr., Art, Titel, meldende Person, Vorschlag):
 - **Neue Story:** Titel als Ergebnis, Epic, Tags (`bug` bzw. `hotfix`), Schätzung pro Rolle (höchstens 3 Punkte), Acceptance Criteria. Bei Fehlern gehören „Erwartet“ und „Tatsächlich“ in die Beschreibung.
 - **Bestehende Story ergänzen**, **direkt beantworten** (→ `Erledigt`), **Rückfrage an die meldende Person** (→ `Rückfrage`), **Ablehnen** oder **Zurückstellen** mit Begründung in Alltagssprache.
 
-Fachlich Unklares wird eine Fragerunde an `lukcy22` am Issue (Format in `docs/workflow.md`), das Issue geht auf `In Klärung` und wird erst nach der Antwort verarbeitet. Architektur-Fragen klärst du mit `fynndow`. Alles Übrige setzt du **ohne Warten** um.
+Fachlich Unklares wird eine Fragerunde an `fynndow` am Issue (Format in `docs/workflow.md`), das Issue geht auf `In Klärung` und wird erst nach der Antwort verarbeitet. Architektur-Fragen ebenso. Alles Übrige setzt du **ohne Warten** um.
 
 ## Phase 3: Umsetzen
 
