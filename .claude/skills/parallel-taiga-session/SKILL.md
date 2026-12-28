@@ -62,7 +62,7 @@ Lies `.agents/skills/lukas-plant-setzt-um-testet-und-laedt-hoch/SKILL.md` und fo
 4. **Merge-Sperre (Stufe 5):** Direkt vor `finish-check` `session merge-lock <N>` (wartet bis zu 9 Minuten, im Hintergrund ausführen). Exit-Code 5 → erneut aufrufen, solange der andere Platz sichtbar vorankommt (`session status`). Die Sperre hältst du bis nach dem Smoke-Test, damit jeder Merge auf dem Stand des vorigen geprüft und live geprüft wird. Danach und bei **jedem** Anhalten in Stufe 5 sofort `session merge-unlock <N>`. Meldet `finish-check` ⚠️ **Basis**, erst die Sperre freigeben, dann `origin/main` mergen wie im Skill beschrieben.
 5. **Aufräumen** (statt Schritt 5 in Phase 5 von `finish-taiga-ticket`): `git fetch origin`, `git switch --detach origin/main`, `git branch -d <branch>`, Remote-Branch löschen, falls noch da. Danach `session release-story <N>`.
 6. **Anhalten:**
-   - **Fragerunde als Kommentar an `lukcy22` oder `fynndow`**, bevor die Story übernommen ist: `session release-story <N>`. Bei `alle` weiter mit Phase 1. Die Story kommt erst nach der Antwort wieder in Frage.
+   - **Fragerunde als Kommentar an `fynndow`**, bevor die Story übernommen ist: `session release-story <N>`. Bei `alle` weiter mit Phase 1. Die Story kommt erst nach der Antwort wieder in Frage.
    - **Alles andere** (rote CI, 2 QA-Runden, Go bei riskanten Stories, Merge-Konflikt, Revert, Frage im Dialog ohne Antwort): Merge-Sperre freigeben, falls gehalten, Story-Sperre behalten, `session update <N> --phase "wartet: <grund>"`, melden und die Sitzung beenden, auch bei `alle`. Die Story läuft später mit `/parallel-taiga-session <nr>` im selben Platz weiter.
 
 ## Phase 3: Nächste Story oder Ende

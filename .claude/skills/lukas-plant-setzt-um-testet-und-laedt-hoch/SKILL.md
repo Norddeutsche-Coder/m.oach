@@ -37,7 +37,7 @@ Sag zu Beginn in einem Satz, bei welcher Stufe du einsteigst und warum.
 
 **Jede Frage an die Person über das Fragetool:** In diesem Skill stellst du **alle** Fragen und Haltepunkte über das Fragetool, nie nur als Chatnachricht. Das gilt für fehlende Eingaben, Rückfragen, die Vorschau, das Go bei riskanten Stories und Fragen, die ein Subagent zurückgibt. In Claude Code ist das `AskUserQuestion` (Einzelauswahl, 2–4 Optionen, die empfohlene zuerst mit „(Recommended)“). Braucht die Antwort eigenen Text (z. B. eine Idee oder ein Änderungswunsch), biete trotzdem sinnvolle Optionen an, der Text kommt über das Freitextfeld. Übersichten, Diffs und Berichte zeigst du vorher im Chat, die Frage selbst stellt immer das Werkzeug. Nur wenn der Agent kein solches Werkzeug hat (z. B. Codex), nummerierte Optionen im Chat wie in `docs/workflow.md`, Abschnitt 1.
 
-**Fachliche Fragen:** Ist die aufrufende Person `lukcy22` (`python3 -I scripts/moach_taiga.py me`), stellst du fachliche Fragen direkt im Dialog über das Fragetool statt als Kommentar und schreibst die Antworten als `Antworten von @lukcy22 (im Dialog mit <Agent>): …` an die Story. Sonst gilt die Fragerunde aus `docs/workflow.md`: Kommentar, dann hält der Ablauf für diese Story an.
+**Fachliche Fragen:** Ist die aufrufende Person `fynndow` (`python3 -I scripts/moach_taiga.py me`), stellst du fachliche Fragen direkt im Dialog über das Fragetool statt als Kommentar und schreibst die Antworten als `Antworten von @fynndow (im Dialog mit <Agent>): …` an die Story. Sonst gilt die Fragerunde aus `docs/workflow.md`: Kommentar, dann hält der Ablauf für diese Story an.
 
 ## Stufe 1: Epic planen
 

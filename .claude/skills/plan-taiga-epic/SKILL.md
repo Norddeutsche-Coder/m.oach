@@ -19,7 +19,7 @@ Eingabe: eine Idee in Freitext. Fehlt sie, frag danach. Du legst **nur Epics und
 
 ## Phase 2: Rückfragen
 
-Kläre Ziel und Nutzen für Läufer, Umfang (was ist bewusst nicht drin), Sonderfälle, Abhängigkeiten, Datenschutz und Sicherheit und die Messbarkeit der Acceptance Criteria. 1–3 Runden über das Auswahl-Werkzeug, nichts doppelt fragen, eigenen Text genau lesen. Was die aufrufende Person fachlich nicht entscheiden kann, wird nach dem Anlegen eine Fragerunde an `lukcy22` an der Story. Architektur-Fragen entscheidet `fynndow`.
+Kläre Ziel und Nutzen für Läufer, Umfang (was ist bewusst nicht drin), Sonderfälle, Abhängigkeiten, Datenschutz und Sicherheit und die Messbarkeit der Acceptance Criteria. 1–3 Runden über das Auswahl-Werkzeug, nichts doppelt fragen, eigenen Text genau lesen. Was die aufrufende Person fachlich nicht entscheiden kann, wird nach dem Anlegen eine Fragerunde an `fynndow` an der Story. Architektur-Fragen entscheidet ebenfalls `fynndow`.
 
 ## Phase 3: Entwurf
 
@@ -42,7 +42,7 @@ Zeig den Entwurf und leg ihn **ohne Warten** an. Bei Dubletten nimm deinen empfo
 2. Stories als Batch anlegen (`op: create`, `type: story`, `items`, höchstens 20, `status: "Neu"`, `tags`), mit dem Epic verknüpfen (`op: link`).
 3. Punkte je Story: `set-points <nr> UX=… Design=… Front=… Back=…` (das Skript prüft die Summe). Neue Tags färben mit `tag-color <tag> <hex>`.
 4. Ergänzungen bestehender Stories: Beschreibung erweitern, nicht ersetzen.
-5. Definition of Ready erfüllt → `Bereit` mit Kommentar. Sonst bleibt die Story `Neu`, mit einem Kommentar zum fehlenden Punkt bzw. der Fragerunde an `lukcy22`.
+5. Definition of Ready erfüllt → `Bereit` mit Kommentar. Sonst bleibt die Story `Neu`, mit einem Kommentar zum fehlenden Punkt bzw. der Fragerunde an `fynndow`.
 
 ## Abschlussbericht
 

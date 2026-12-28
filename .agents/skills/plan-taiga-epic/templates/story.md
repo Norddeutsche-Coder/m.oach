@@ -4,7 +4,7 @@
 
 **Abhängig von:** andere Stories (falls vorhanden)
 
-**Entwurf:** nötig, vor der Umsetzung von `lukcy22` freigeben (nur bei Stories, die die Oberfläche ändern)
+**Entwurf:** nötig, vor der Umsetzung von `fynndow` freigeben (nur bei Stories, die die Oberfläche ändern)
 
 ## Acceptance Criteria
 - [ ] Prüfbare Aussage mit konkretem Wert, Zustand oder Ergebnis (z. B. „auf 390 × 844 px ohne Scrollen sichtbar“, „Wert 8 ergibt Stufe 2“).

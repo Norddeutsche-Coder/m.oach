@@ -21,16 +21,16 @@ Gezielt lesen, kompakte Ausgaben und CI-Ergebnisse übernehmen: siehe AGENTS.md 
 
 ## 3. Rollen und Fragen
 
-- **Kein Product Owner, der entscheidet.** Die Skills laufen ohne Freigaben (Go) durch. Sie halten nur an bei offenen fachlichen oder Architektur-Fragen, bei Fehlern, vor PR und Merge einer **riskanten Story** und vor einem Revert. Diese beiden Freigaben gibt die Person, die den Skill aufruft. Sie ist auch das Taiga-Konto der Sitzung (`scripts/moach_taiga.py me`).
+- **`fynndow` entscheidet.** Fachliche und Architektur-Fragen beantwortet nur `fynndow`. Die Skills laufen ohne Freigaben (Go) durch. Sie halten nur an bei offenen fachlichen oder Architektur-Fragen, bei Fehlern, vor PR und Merge einer **riskanten Story** und vor einem Revert. Diese beiden Freigaben gibt die Person, die den Skill aufruft. Sie ist auch das Taiga-Konto der Sitzung (`scripts/moach_taiga.py me`).
 - **Riskant** ist eine Story mit einem der Tags `sicherheit`, `rls`, `datenverlust` oder `hotfix`, oder wenn der Diff (`git diff --name-only origin/main...origin/<branch>`) Dateien unter `backend/`, `frontend/src/sw/`, `.github/` oder `scripts/build-service-worker.mjs` ändert.
-- **Fachliche Fragen** (Verhalten für Läufer, Texte, Umfang, Entwurf) beantwortet `lukcy22`. Stell sie als Kommentar an die Story bzw. das Issue:
+- **Fachliche Fragen** (Verhalten für Läufer, Texte, Umfang, Priorität, Entwurf) beantwortet `fynndow`. Ruft `fynndow` den Skill selbst auf, stell sie im Dialog über das Auswahl-Werkzeug. Sonst als Kommentar an die Story bzw. das Issue:
   ```
-  ## Fachliche Fragen an @lukcy22
+  ## Fachliche Fragen an @fynndow
   1. <Frage in Alltagssprache>
      A) <Empfehlung> (Empfehlung) · B) … · C) …
   **So antwortest du:** z. B. „1: A, 2: B“
   ```
-  Danach halte an. Antwortet er nach **2 Arbeitstagen** nicht, darf die aufrufende Person mit einem Kommentar „Entschieden …“ selbst entscheiden.
+  Danach halte an, bis `fynndow` geantwortet hat.
 - **Technische Fragen** gehen nur an `fynndow`, wenn sie die **Architektur** beeinflussen: neue Abhängigkeiten, Datenmodell, localStorage-Schlüssel und -Format, Supabase (Schema, RLS, Edge Functions), Sync, Offline und Service Worker, Sicherheit, neue Module oder Schnittstellen zwischen Features, Aufteilung Legacy/React. Im Dialog über das Auswahl-Werkzeug, sonst als Kommentar `## Technische Fragen an @fynndow`. **Alle übrigen technischen Entscheidungen trifft der Agent selbst** und dokumentiert sie an der Story.
 - **Erledigt** ist eine Fragerunde, sobald danach die gefragte Person kommentiert hat oder jemand einen Kommentar mit „Antworten“ oder „Entschieden“ schreibt. Antworten aus dem Dialog schreibt der Agent als `Antworten von @<person> (im Dialog mit <Agent>): 1: …`.
 
