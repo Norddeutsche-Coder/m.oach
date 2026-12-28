@@ -41,13 +41,17 @@ export function dayVolume(input: DailyPlanInput): number {
   return v
 }
 
+/** Fixed long run distance of a taper week, or null outside the taper or without a stored one. */
+export function taperLongRunKm(config: PlanConfig, weeksToRace: number): number | null {
+  if (weeksToRace < 1 || weeksToRace > lastTaperWeek(config)) return null
+  return config.tl[weeksToRace - 1] ?? null
+}
+
 /** Long run distance: share of the weekly volume, fixed distances in the taper weeks. */
 export function longRunKm(config: PlanConfig, weeksToRace: number, volume: number): number {
-  let km =
+  const share =
     volume < 30 ? Math.round(volume * 0.25) : Math.min(config.cap, Math.round(volume * config.ls))
-  const taperLong = config.tl[weeksToRace - 1]
-  if (weeksToRace >= 1 && weeksToRace <= lastTaperWeek(config) && taperLong != null) km = taperLong
-  return km
+  return taperLongRunKm(config, weeksToRace) ?? share
 }
 
 export function easyRun(ctx: DayContext, km: number, extra = ''): DayPlan {
@@ -62,6 +66,34 @@ export function easyRun(ctx: DayContext, km: number, extra = ''): DayPlan {
   }
 }
 
+const qualitySession = (ctx: DayContext, km: number, lab: string, text: string): DayPlan => ({
+  t: 'q',
+  lab,
+  km,
+  str: ctx.strength,
+  d: `${km} km gesamt: ${text}`,
+})
+
+/** Quality session of the taper weeks and race week. */
+export function taperQualityRun(ctx: DayContext, role: 'q1' | 'q2', km: number): DayPlan {
+  const { weeksToRace: w, zones: z } = ctx
+  const short = isShort(ctx.raceDistance)
+  const first = role === 'q1'
+  const Q = (lab: string, text: string): DayPlan => qualitySession(ctx, km, lab, text)
+
+  if (w >= 1) {
+    if (short && first) {
+      return Q('Racepace', `${w >= 3 ? 4 : 3} × 1000 m @ ${fp(racePace(ctx))} (2 min Pause)`)
+    }
+    return first
+      ? Q('MRT', `${w >= 3 ? 10 : 8} km @ ${fp(z.mp)}`)
+      : Q('Schärfe', `5 × 1000 m @ ${fp(z.i)}`)
+  }
+  return first
+    ? Q('Aktivierung', `3 × 2 min @ ${fp(short ? racePace(ctx) : z.mp)}`)
+    : easyRun(ctx, km, ' + Steigerungsläufe')
+}
+
 /** Quality session of the phase; recovery phases and the recovery week get an easy run. */
 export function qualityRun(ctx: DayContext, role: 'q1' | 'q2', km: number): DayPlan {
   const { config, weeksToRace: w, zones: z } = ctx
@@ -69,13 +101,7 @@ export function qualityRun(ctx: DayContext, role: 'q1' | 'q2', km: number): DayP
   const N = lastTaperWeek(config)
   const short = isShort(ctx.raceDistance)
   const first = role === 'q1'
-  const Q = (lab: string, text: string): DayPlan => ({
-    t: 'q',
-    lab,
-    km,
-    str: ctx.strength,
-    d: `${km} km gesamt: ${text}`,
-  })
+  const Q = (lab: string, text: string): DayPlan => qualitySession(ctx, km, lab, text)
 
   if (w >= T[0] || w === config.recov) return easyRun(ctx, km)
   if (w >= T[1]) {
@@ -124,17 +150,19 @@ export function qualityRun(ctx: DayContext, role: 'q1' | 'q2', km: number): DayP
         )
       : Q('Schwelle', `3 × 3 km @ ${fp(z.t)} (2 min Pause)`)
   }
-  if (w >= 1) {
-    if (short && first) {
-      return Q('Racepace', `${w >= 3 ? 4 : 3} × 1000 m @ ${fp(racePace(ctx))} (2 min Pause)`)
-    }
-    return first
-      ? Q('MRT', `${w >= 3 ? 10 : 8} km @ ${fp(z.mp)}`)
-      : Q('Schärfe', `5 × 1000 m @ ${fp(z.i)}`)
+  return taperQualityRun(ctx, role, km)
+}
+
+/** Test race of the test week: 10 km from 15 km race distance, otherwise 5 km. */
+export function testRun(ctx: DayContext): DayPlan {
+  const testKm = ctx.raceDistance >= 15 ? 10 : 5
+  const target = ft(ctx.goal * Math.pow(testKm / MARATHON_KM, 1.06))
+  return {
+    t: 'race',
+    lab: 'Testlauf',
+    km: testKm + 5,
+    d: `Testwettkampf ${testKm} km (Ziel ca. ${target}) plus Ein-/Auslaufen. Ergebnis unter „Leistung“ eintragen – danach passen sich alle Paces an.`,
   }
-  return first
-    ? Q('Aktivierung', `3 × 2 min @ ${fp(short ? racePace(ctx) : z.mp)}`)
-    : easyRun(ctx, km, ' + Steigerungsläufe')
 }
 
 /** Long run of the phase; the test week replaces it with the test race. */
@@ -142,16 +170,7 @@ export function longRun(ctx: DayContext, km: number): DayPlan {
   const { config, weeksToRace: w, zones: z } = ctx
   const N = lastTaperWeek(config)
   const easyPaces = `${fp(z.e1)}–${fp(z.e2)}`
-  if (w === config.test) {
-    const testKm = ctx.raceDistance >= 15 ? 10 : 5
-    const target = ft(ctx.goal * Math.pow(testKm / MARATHON_KM, 1.06))
-    return {
-      t: 'race',
-      lab: 'Testlauf',
-      km: testKm + 5,
-      d: `Testwettkampf ${testKm} km (Ziel ca. ${target}) plus Ein-/Auslaufen. Ergebnis unter „Leistung“ eintragen – danach passen sich alle Paces an.`,
-    }
-  }
+  if (w === config.test) return testRun(ctx)
   if (w >= config.T[0] || w === config.recov) {
     return { t: 'long', lab: 'Longrun', km, d: `${km} km locker @ ${easyPaces}` }
   }
@@ -168,18 +187,19 @@ export function longRun(ctx: DayContext, km: number): DayPlan {
   return { t: 'long', lab: 'Longrun', km, d: `${km} km @ ${easyPaces}${fuel}` }
 }
 
-function raceDay(input: DailyPlanInput): DayPlan {
-  const K = input.raceDistance
+/** Race day: marathons target `goal`, shorter races `goalTime`. */
+export function raceDay(race: Pick<DailyPlanInput, 'raceDistance' | 'goal' | 'goalTime'>): DayPlan {
+  const K = race.raceDistance
   if (K >= 40) {
-    const pace = input.goal / MARATHON_KM
+    const pace = race.goal / MARATHON_KM
     return {
       t: 'race',
       lab: 'MARATHON',
       km: 42.2,
-      d: `Renntag! Ziel ${ft(input.goal)} (${fp(pace)}/km). Erste 10 km kontrolliert bei ca. ${fp(pace * 1.02)}/km.`,
+      d: `Renntag! Ziel ${ft(race.goal)} (${fp(pace)}/km). Erste 10 km kontrolliert bei ca. ${fp(pace * 1.02)}/km.`,
     }
   }
-  const pace = input.goalTime / K
+  const pace = race.goalTime / K
   const start =
     K >= 20
       ? `Erste 3 km kontrolliert bei ca. ${fp(pace * 1.02)}/km.`
@@ -188,8 +208,14 @@ function raceDay(input: DailyPlanInput): DayPlan {
     t: 'race',
     lab: K >= 20 ? 'HALBMARATHON' : `${Math.round(K)} KM`,
     km: r1(K),
-    d: `Renntag! Ziel ${ft(input.goalTime)} (${fp(pace)}/km). ${start}`,
+    d: `Renntag! Ziel ${ft(race.goalTime)} (${fp(pace)}/km). ${start}`,
   }
+}
+
+/** Easy run with strides that replaces the long run in race week. */
+export function raceWeekRun(ctx: DayContext): DayPlan {
+  const km = Math.min(8, Math.max(4, Math.round(ctx.volume * 0.15)))
+  return easyRun(ctx, km, ' + Steigerungsläufe')
 }
 
 /** Session of a day in a race plan, or null outside the plan period. */
@@ -224,9 +250,7 @@ export function dailyPlan(input: DailyPlanInput): DayPlan | null {
 
   const longKm = longRunKm(config, w, v)
   const km = role === 'long' ? longKm : Math.round(Math.max(0, v - longKm) * config.W[dw])
-  if (w === 0 && role === 'long') {
-    return easyRun(ctx, Math.min(8, Math.max(4, Math.round(v * 0.15))), ' + Steigerungsläufe')
-  }
+  if (w === 0 && role === 'long') return raceWeekRun(ctx)
   if (role === 'easy') return easyRun(ctx, km)
   if (role === 'str') return easyRun(ctx, km, ' + 6 × 20 s Steigerungsläufe')
   if (role === 'q1' || role === 'q2') return qualityRun(ctx, role, km)
