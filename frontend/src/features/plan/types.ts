@@ -111,6 +111,68 @@ export interface Prognosis {
   r: PaceRun
 }
 
+/** Kind of a planned training day. */
+export type PlanDayType = 'rest' | 'easy' | 'q' | 'long' | 'race'
+
+/** One planned training day: type, label, distance in km, description and optional strength text. */
+export interface PlanDay {
+  t: PlanDayType
+  lab: string
+  km: number
+  d: string
+  str?: string
+}
+
+/** Part of the plan configuration a maintenance plan needs. */
+export type MaintenanceConfig = Pick<PlanConfig, 'roles' | 'A' | 'strD' | 'ls' | 'cap' | 'W'>
+
+/** Plan start, zones of the day and volume factors (week adjustment, 14-day adaptation). */
+export interface MaintenanceContext {
+  start: Date
+  zones: PaceZones
+  weekFactor: number
+  adaptationFactor: number
+}
+
+/** A tune-up race inside a plan. */
+export interface TuneRace {
+  id: string
+  d: string
+  km: number
+  m: string
+  n: string
+}
+
+/** Plan fields of an archived or temporarily applied plan. */
+export interface PlanSegmentInput {
+  start: string
+  race: string
+  goal: number
+  goalT?: number | null
+  rd?: number
+  base: number
+  cfg?: PlanConfig | null
+  tune?: readonly TuneRace[] | null
+}
+
+/** An archived plan, valid from `start` to `until` (both inclusive ISO dates). */
+export interface PlanSegment extends PlanSegmentInput {
+  until: string
+}
+
+/** Plan fields of the app state. */
+export interface PlanFields {
+  race: string
+  goal: number
+  goalT?: number | null
+  rd?: number
+  base: number
+  start?: string | null
+  cfg?: PlanConfig | null
+  noPlan?: boolean
+  tune?: readonly TuneRace[] | null
+}
+
 /** Strength weekdays (Monday = 0), plan start and race day as ISO dates. */
 export interface StrengthSchedule {
   strD: readonly number[]
@@ -122,4 +184,47 @@ export interface StrengthSchedule {
 export interface StrengthMeta {
   s: 'A' | 'B'
   n: 2 | 3
+}
+
+/** Planned session of one day; `str` is the strength hint of easy and quality days. */
+export interface DayPlan {
+  t: 'rest' | 'easy' | 'q' | 'long' | 'race'
+  lab: string
+  km: number
+  str?: string
+  d: string
+}
+
+/** Everything the daily plan of a race plan needs; `today` anchors the adaptation window. */
+export interface DailyPlanInput {
+  date: Date
+  today: Date
+  start: Date
+  race: string
+  config: PlanConfig
+  raceDistance: number
+  /** Marathon goal time in seconds. */
+  goal: number
+  /** Goal time in seconds for the race distance. */
+  goalTime: number
+  zones: PaceZones
+  /** Manual volume factor of the week. */
+  weekFactor: number
+  /** Load-based volume factor for the days today … today + 13. */
+  adaptationFactor: number
+  withoutAdaptation: boolean
+}
+
+/** Values shared by the building blocks of one training day. */
+export interface DayContext {
+  config: PlanConfig
+  weeksToRace: number
+  zones: PaceZones
+  raceDistance: number
+  goal: number
+  goalTime: number
+  /** Weekly volume in km after all factors. */
+  volume: number
+  /** Strength hint of the day, empty if none. */
+  strength: string
 }
