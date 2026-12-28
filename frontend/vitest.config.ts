@@ -18,7 +18,7 @@ export default defineConfig({
         'src/test/**',
       ],
       thresholds: {
-        lines: 57,
+        lines: 58,
         functions: 43,
         'src/features/plan/**': {
           lines: 90,
