@@ -14,7 +14,7 @@ M.oach ist ein Marathon-Coach als PWA: Trainingsplanung, Tagesbriefing mit Readi
   - `tests/`: Playwright-E2E mit Fixtures. Unit-Tests liegen als `*.test.ts` neben dem Code.
   - `legacy-app/`: ursprüngliche Single-File-App, **nur Referenz** für die Migration. Wird nicht gebaut, nicht geprüft, nicht geändert.
 - `backend/`: Supabase (Schema, Policies, Edge Functions). Wird gerade aufgebaut.
-- `.github/workflows/`: `ci.yml` (Prüfungen bei jedem Push), `deploy.yml` (GitHub Pages bei Push auf `main`, nur nach grüner CI).
+- `.github/workflows/`: `ci.yml` (Prüfungen bei jedem Push außer auf `main`), `deploy.yml` (ruft bei Push auf `main` dieselben Prüfungen auf und veröffentlicht nur bei grünem Ergebnis auf GitHub Pages).
 
 Sprache: Oberfläche, Doku, PR-Beschreibungen und Taiga auf **Deutsch**. Code, Bezeichner, Code-Kommentare und Commit-Nachrichten auf **Englisch**.
 
