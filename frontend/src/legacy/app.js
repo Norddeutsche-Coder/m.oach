@@ -11,6 +11,7 @@ import { planM as maintenanceDay } from '../features/plan/maintenance'
 import { histSeg as historySegment, withPlan as withPlanState } from '../features/plan/history'
 import { strengthSession } from '../features/plan/strength'
 import { dailyPlan } from '../features/plan/daily'
+import { planAdaptation } from '../features/plan/adaptation'
 import { fitP as fitPaces, expP as expectedPlanPace, Z as paceZones, progn as prognosis, tuneTarget as tuneTargetFor } from '../features/plan/paces'
 import { cloudStatesMatch, nextCloudRevision } from '../features/sync/conflict'
 import { supabaseConfig } from '../config/supabase'
@@ -61,13 +62,7 @@ function expP(d){return expectedPlanPace(d,paceSchedule())}
 function fitP(){return fitPaces(S.res)}
 function Z(d){return paceZones(d,Object.assign(paceSchedule(),{results:S.res}))}
 let AD={f:1,msg:'Noch zu wenig Daten – trage deine Läufe ein, dann passt sich der Plan an.'};
-function calcAd(){let pl=0,ac=0,rs=[],n=0;AD={f:1,msg:AD.msg};
- for(let i=1;i<=14;i++){const d=addD(today,-i);if(d<START)break;const p=plan(d,1),l=S.log[iso(d)];if(p&&p.km)pl+=p.km;if(l&&l.done){n++;ac+=+l.km||0;if(l.rpe&&i<=7)rs.push(+l.rpe)}}
- if(n<3||pl<20){AD={f:1,msg:'Noch zu wenig Daten – trage mindestens 3 Läufe ein, dann passt sich der Plan an.'};return}
- const c=ac/pl,rp=rs.length?rs.reduce((a,b)=>a+b)/rs.length:0;
- if(rp>=8)AD={f:.85,msg:`Hohe Belastung (RPE Ø ${rp.toFixed(1)}) → Umfang der nächsten 14 Tage −15 %.`};
- else if(c<.8)AD={f:.9,msg:`Nur ${Math.round(c*100)} % des Plan-Umfangs der letzten 14 Tage geschafft → nächste 14 Tage −10 %.`};
- else AD={f:1,msg:`Plan wird gut umgesetzt (${Math.round(c*100)} % Umfang) – keine Anpassung nötig.`}}
+function calcAd(){AD={f:1,msg:AD.msg};AD=planAdaptation({today,start:START,log:S.log,plannedDay:d=>plan(d,1)})}
 function histSeg(d){return historySegment(S.hist,d)}
 function plan(d,na){
  if(S.noPlan||d<START){const g=histSeg(d);return g?withPlan(g,()=>planCur(d,1)):null}

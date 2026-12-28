@@ -228,3 +228,28 @@ export interface DayContext {
   /** Strength hint of the day, empty if none. */
   strength: string
 }
+
+/** Log fields of a day that the adaptation reads; form values may be strings. */
+export interface AdaptationLogEntry {
+  done?: boolean
+  km?: number | string
+  /** Perceived effort from 1 to 10. */
+  rpe?: number | string
+}
+
+/** Everything the load-based adaptation needs; it looks at the 14 days before `today`. */
+export interface AdaptationInput {
+  today: Date
+  /** Plan start; earlier days do not count. */
+  start: Date
+  /** Log entries by ISO date. */
+  log: Readonly<Record<string, AdaptationLogEntry | undefined>>
+  /** Planned day without adaptation, `null` if there is no plan. */
+  plannedDay: (date: Date) => { km: number } | null
+}
+
+/** Volume factor for the next 14 days and its explanation for the athlete. */
+export interface Adaptation {
+  f: number
+  msg: string
+}
